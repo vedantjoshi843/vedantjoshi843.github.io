@@ -20,7 +20,7 @@
 </main><footer><div class="wrap">© <span id="year"></span> Vedant@Joshi • Built for learning and sharing cybersecurity work.</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 // Replace only these two placeholders with your Supabase Project URL and Publishable key.
-const SUPABASE_URL="https://dihdnhzhvjpxbfefxsqj.supabase.co/rest/v1/";
+const SUPABASE_URL="https://dihdnhzhvjpxbfefxsqj.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_8emVaamHfN9GPfgsQ_o2wQ_Zh8EtAZj";
 const ADMIN_EMAIL="vedantjoshi834@gmail.com";const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();let db=null,editingId=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function validLink(s){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}function setStatus(id,s){$(id).textContent=s}
