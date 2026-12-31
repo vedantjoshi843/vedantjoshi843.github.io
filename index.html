@@ -1,271 +1,168 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070b09">
 <title>Portfolio | Vedant@Joshi</title>
-
 <style>
-:root{
-  --bg:#070b09;
-  --panel:#0d1510;
-  --green:#39ff88;
-  --text:#eafff0;
-  --muted:#9aafa1;
-  --border:#1c3828;
-}
+:root{--bg:#070b09;--panel:#0d1510;--green:#39ff88;--text:#eafff0;--muted:#9aafa1;--border:#1c3828}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
 a{color:var(--green);text-decoration:none}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#070b09ed;
-  border-bottom:1px solid var(--border);
-  padding:15px 5%;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
-}
+header{position:sticky;top:0;z-index:10;background:#070b09ed;border-bottom:1px solid var(--border);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:bold;color:var(--green)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
+nav{display:flex;gap:14px;flex-wrap:wrap}
 nav a{font-size:13px;color:var(--text)}
 nav a:hover{color:var(--green)}
 .container{width:min(1100px,90%);margin:auto}
-section{padding:65px 0}
-.hero{min-height:420px;display:flex;align-items:center}
+section{padding:60px 0}
+.hero{min-height:440px;display:flex;align-items:center}
 .hero h1{font-size:clamp(35px,7vw,65px);line-height:1.15}
+.hero p{color:var(--muted);margin:16px 0;max-width:620px}
 .green{color:var(--green)}
-.hero p{color:var(--muted);margin:18px 0;max-width:600px}
-.btn{
-  display:inline-block;padding:11px 18px;
-  border:1px solid var(--green);border-radius:7px;
-  color:var(--green);background:transparent;
-  cursor:pointer;margin:5px;font-weight:bold;
-}
+h2{font-size:28px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;transition:.25s;animation:appear .5s ease;overflow:hidden}
+.card:hover{border-color:var(--green);transform:translateY(-4px)}
+.card h3{color:var(--green);margin-bottom:8px}
+.card p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.card img{width:100%;height:165px;object-fit:cover;border-radius:8px;margin-bottom:12px;border:1px solid var(--border)}
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--green);border-radius:7px;color:var(--green);background:transparent;cursor:pointer;margin:4px;font-weight:bold}
 .btn:hover{background:var(--green);color:#061009}
 .btn-solid{background:var(--green);color:#061009}
-h2{font-size:28px;margin-bottom:22px}
-.section-sub{color:var(--muted);margin-top:-15px;margin-bottom:20px}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:17px;
-}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:12px;padding:20px;
-  transition:.25s;animation:appear .5s ease;
-}
-.card:hover{border-color:var(--green);transform:translateY(-4px)}
-.card h3{color:var(--green);margin-bottom:9px}
-.card p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.tag{
-  display:inline-block;font-size:11px;
-  border:1px solid var(--border);padding:4px 9px;
-  border-radius:20px;margin-top:12px;color:var(--green)
-}
-.admin{
-  display:none;background:#0b1710;
-  border:1px solid var(--green);padding:15px;
-  border-radius:10px;margin:20px 0;
-}
+.small{font-size:12px;padding:6px 10px}
+.profile{width:145px;height:145px;border-radius:50%;object-fit:cover;border:3px solid var(--green);margin-bottom:20px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--border);padding:4px 9px;border-radius:20px;margin-top:10px;color:var(--green)}
+.admin{display:none;background:#0b1710;border:1px solid var(--green);padding:16px;border-radius:10px;margin:20px auto}
 .admin.show{display:block}
-input,textarea,select{
-  width:100%;padding:12px;margin:7px 0 13px;
-  background:#07100a;color:white;
-  border:1px solid var(--border);border-radius:6px;
-}
-textarea{min-height:90px;resize:vertical}
+input,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#07100a;color:white;border:1px solid var(--border);border-radius:6px}
+textarea{min-height:85px}
 label{font-size:13px;color:var(--muted)}
-footer{
-  border-top:1px solid var(--border);
-  text-align:center;padding:25px;color:var(--muted)
-}
-.modal{
-  display:none;position:fixed;inset:0;z-index:100;
-  background:#000c;backdrop-filter:blur(5px);
-  padding:16px;align-items:center;justify-content:center
-}
+.modal{display:none;position:fixed;inset:0;z-index:100;background:#000d;backdrop-filter:blur(5px);padding:15px;align-items:center;justify-content:center}
 .modal.show{display:flex}
-.modal-box{
-  width:min(560px,100%);max-height:90vh;overflow-y:auto;
-  background:var(--panel);border:1px solid var(--green);
-  border-radius:14px;padding:22px;
-}
-.toast{
-  position:fixed;bottom:20px;right:20px;
-  background:var(--green);color:#061009;
-  padding:12px 18px;border-radius:8px;
-  display:none;z-index:200;font-weight:bold;
-}
+.modal-box{width:min(560px,100%);max-height:92vh;overflow-y:auto;background:var(--panel);border:1px solid var(--green);border-radius:14px;padding:22px}
+.preview{width:100%;max-height:180px;object-fit:contain;display:none;margin:8px 0;border:1px solid var(--border);border-radius:8px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#061009;padding:12px 18px;border-radius:8px;display:none;z-index:200;font-weight:bold}
 .toast.show{display:block}
 .empty{color:var(--muted);font-size:14px}
-@keyframes appear{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-@media(max-width:600px){
-  header{justify-content:center}
-  nav{justify-content:center}
-  nav a{font-size:12px}
-  section{padding:45px 0}
-}
+footer{border-top:1px solid var(--border);text-align:center;padding:25px;color:var(--muted)}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a{font-size:12px}section{padding:42px 0}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <a class="logo" href="#home">PORTFOLIO //</a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#labs">Labs</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<a class="logo" href="#home">PORTFOLIO //</a>
+<nav>
+<a href="#home">Home</a><a href="#about">About</a>
+<a href="#projects">Projects</a><a href="#labs">Labs</a>
+<a href="#certificates">Certificates</a><a href="#achievements">Achievements</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
-<main>
 <section class="hero" id="home">
 <div class="container">
-  <p class="green">WELCOME TO MY PORTFOLIO</p>
-  <h1>Hi, I'm <span class="green">Vedant@Joshi</span></h1>
-  <h2>Ethical Hacking & Cybersecurity Learner</h2>
-  <p>
-    Aspiring Ethical Hacker | Self-Learner | Cybersecurity Enthusiast.
-    Learning Web Security, Penetration Testing and Bug Hunting.
-  </p>
-  <a class="btn btn-solid" href="#projects">Explore My Work</a>
-  <a class="btn" href="#contact">Contact Me</a>
+<img id="profilePhoto" class="profile" alt="Profile photo" src="https://placehold.co/300x300/0d1510/39ff88?text=VJ">
+<p class="green">WELCOME TO MY PORTFOLIO</p>
+<h1>Hi, I'm <span class="green">Vedant@Joshi</span></h1>
+<h2>Ethical Hacking & Cybersecurity Learner</h2>
+<p>Aspiring Ethical Hacker | Self-Learner | Cybersecurity Enthusiast. Learning Web Security, Penetration Testing and Bug Hunting.</p>
+<a class="btn btn-solid" href="#projects">Explore My Work</a>
+<a class="btn" href="#contact">Contact Me</a>
 </div>
 </section>
 
-<section id="about">
-<div class="container">
+<section id="about"><div class="container">
 <h2>About <span class="green">Me</span></h2>
-<div class="card">
-<p>
-I am a cybersecurity learner passionate about ethical hacking,
-web application security and penetration testing.
-I practice in authorized training labs and continuously improve
-my technical skills.
-</p>
-</div>
-</div>
-</section>
+<div class="card"><p>I am a cybersecurity learner passionate about ethical hacking, web application security and penetration testing. I practice in authorized training labs and continuously improve my technical skills.</p></div>
+</div></section>
 
-<section id="dashboard">
-<div class="container">
+<section id="dashboard"><div class="container">
 <h2>My <span class="green">Dashboard</span></h2>
 <div class="grid">
 <div class="card"><h3 id="projectCount">0</h3><p>Projects</p></div>
 <div class="card"><h3 id="labCount">0</h3><p>Labs & Reports</p></div>
 <div class="card"><h3 id="certCount">0</h3><p>Certificates</p></div>
 <div class="card"><h3 id="achievementCount">0</h3><p>Achievements</p></div>
-</div>
-</div>
-</section>
+</div></div></section>
 
-<section id="projects">
-<div class="container">
+<section id="projects"><div class="container">
 <h2>My <span class="green">Projects</span></h2>
 <div class="grid" id="projectsList"></div>
-</div>
-</section>
+</div></section>
 
-<section id="labs">
-<div class="container">
+<section id="labs"><div class="container">
 <h2>Labs & <span class="green">Reports</span></h2>
-<p class="section-sub">Authorized cybersecurity training and practical reports.</p>
+<p class="empty">Authorized cybersecurity training and practical reports.</p>
 <div class="grid" id="labsList"></div>
-</div>
-</section>
+</div></section>
 
-<section id="certificates">
-<div class="container">
+<section id="certificates"><div class="container">
 <h2>My <span class="green">Certificates</span></h2>
 <div class="grid" id="certificatesList"></div>
-</div>
-</section>
+</div></section>
 
-<section id="achievements">
-<div class="container">
+<section id="achievements"><div class="container">
 <h2>My <span class="green">Achievements</span></h2>
 <div class="grid" id="achievementsList"></div>
-</div>
-</section>
+</div></section>
 
-<section id="responsible">
-<div class="container">
+<section id="responsible"><div class="container">
 <h2>Responsible <span class="green">Practice</span></h2>
-<div class="card">
-<p>
-All security testing displayed here is performed in authorized
-training environments or with permission. No unauthorized testing.
-</p>
-</div>
-</div>
-</section>
+<div class="card"><p>All security testing displayed here is performed in authorized training environments or with permission. No unauthorized testing.</p></div>
+</div></section>
 
-<section id="contact">
-<div class="container">
+<section id="contact"><div class="container">
 <h2>Contact <span class="green">Me</span></h2>
 <div class="card">
-<p>GitHub: <a href="https://github.com/vedantjoshi843/" target="_blank">Visit GitHub Profile</a></p>
-<p>LinkedIn: <a href="https://www.linkedin.com/in/vedant-joshi-b6495839b" target="_blank">Visit LinkedIn Profile</a></p>
+<p>GitHub: <a href="https://github.com/vedantjoshi843/" target="_blank" rel="noopener">Visit GitHub Profile</a></p>
+<p>LinkedIn: <a href="https://www.linkedin.com/in/vedant-joshi-b6495839b" target="_blank" rel="noopener">Visit LinkedIn Profile</a></p>
 </div>
-</div>
-</section>
+</div></section>
 
-</main>
-
-<footer>
-© 2026 Vedant@Joshi | Ethical Hacking Portfolio
-<br>Learn • Practice • Improve
-</footer>
-
-<div class="admin" id="adminPanel">
-<div class="container">
+<div class="container admin" id="adminPanel">
 <h2>Admin <span class="green">Panel</span></h2>
 <button class="btn" onclick="openEntry('project')">+ Add Project</button>
 <button class="btn" onclick="openEntry('lab')">+ Add Lab / Report</button>
 <button class="btn" onclick="openEntry('certificate')">+ Add Certificate</button>
 <button class="btn" onclick="openEntry('achievement')">+ Add Achievement</button>
-<button class="btn" onclick="exportData()">Export Data</button>
-<button class="btn" onclick="document.getElementById('importFile').click()">Import Data</button>
+<button class="btn" onclick="changePhoto()">Change Profile Photo</button>
+<button class="btn" onclick="exportData()">Export Backup</button>
+<button class="btn" onclick="document.getElementById('importFile').click()">Import Backup</button>
 <input type="file" id="importFile" accept=".json" hidden>
 <button class="btn" onclick="exitAdmin()">Exit Admin</button>
 </div>
-</div>
 
-<div class="container" style="padding:20px 0;text-align:center">
+<div class="container" style="text-align:center;padding:20px">
 <button class="btn" onclick="loginAdmin()">Admin Login</button>
 </div>
+
+<footer>© 2026 Vedant@Joshi | Ethical Hacking Portfolio<br>Learn • Practice • Improve</footer>
 
 <div class="modal" id="entryModal" role="dialog" aria-modal="true">
 <div class="modal-box">
 <h2 id="dialogTitle">Add Entry</h2>
 <form id="entryForm">
 <input type="hidden" id="entryType">
+<input type="hidden" id="editIndex" value="-1">
 <label>Title</label>
 <input id="entryTitle" required placeholder="Enter title">
-
 <label>Description</label>
 <textarea id="entryDescription" required placeholder="Enter details"></textarea>
-
-<label>Link (Optional)</label>
-<input id="entryLink" type="url" placeholder="https://example.com">
-
 <label>Date (Optional)</label>
 <input id="entryDate" type="date">
-
+<label>Image URL (Optional)</label>
+<input id="entryImageUrl" type="url" placeholder="https://example.com/image.jpg">
+<label>Or Upload Image from Mobile Gallery</label>
+<input id="entryImageFile" type="file" accept="image/*">
+<img id="imagePreview" class="preview" alt="Selected image preview">
+<label>External Link (Optional)</label>
+<input id="entryLink" type="url" placeholder="https://example.com">
 <button class="btn btn-solid" type="submit">Save Entry</button>
 <button class="btn" type="button" id="cancelDialog">Cancel</button>
 </form>
@@ -276,190 +173,181 @@ training environments or with permission. No unauthorized testing.
 
 <script>
 const KEY='vedantPortfolioData_v1';
-
-const DEFAULT={
- projects:[],
- labs:[],
- certificates:[],
- achievements:[]
-};
+const DEFAULT={projects:[],labs:[],certificates:[],achievements:[],profilePhoto:''};
+let data=loadData();
+let selectedImage='';
 
 function loadData(){
- try{
-  const saved=localStorage.getItem(KEY);
-  return saved ? {...DEFAULT,...JSON.parse(saved)} : {...DEFAULT};
- }catch(e){
-  return {...DEFAULT};
- }
+ try{return {...DEFAULT,...JSON.parse(localStorage.getItem(KEY)||'{}')}}
+ catch(e){return {...DEFAULT}}
 }
-
-let data=loadData();
-
-function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
- showToast('Saved successfully!');
+function persist(){
+ try{localStorage.setItem(KEY,JSON.stringify(data));return true}
+ catch(e){alert('Storage full! Try using a smaller image or an Image URL.');return false}
 }
-
-function showToast(message){
- const toast=document.getElementById('toast');
- toast.textContent=message;
- toast.classList.add('show');
- setTimeout(()=>toast.classList.remove('show'),2500);
+function showToast(msg){
+ const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2500);
 }
+const keys={project:'projects',lab:'labs',certificate:'certificates',achievement:'achievements'};
+const labels={project:'Project',lab:'Lab / Report',certificate:'Certificate',achievement:'Achievement'};
 
-function renderList(id,items){
- const el=document.getElementById(id);
- el.innerHTML='';
-
- if(!items.length){
-  el.innerHTML='<p class="empty">No entries added yet.</p>';
-  return;
- }
-
- items.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='card';
-
-  const title=document.createElement('h3');
-  title.textContent=item.title;
-
-  const desc=document.createElement('p');
-  desc.textContent=item.description;
-
-  card.append(title,desc);
-
-  if(item.date){
-   const date=document.createElement('span');
-   date.className='tag';
-   date.textContent=item.date;
-   card.append(date);
+function renderList(id,items,type){
+ const el=document.getElementById(id);el.innerHTML='';
+ if(!items.length){el.innerHTML='<p class="empty">No entries added yet.</p>';return}
+ items.forEach((item,index)=>{
+  const card=document.createElement('article');card.className='card';
+  if(item.image){
+   const img=document.createElement('img');img.src=item.image;img.alt=item.title;
+   img.onerror=()=>img.style.display='none';card.append(img);
   }
-
+  const h=document.createElement('h3');h.textContent=item.title;card.append(h);
+  const p=document.createElement('p');p.textContent=item.description;card.append(p);
+  if(item.date){const d=document.createElement('span');d.className='tag';d.textContent=item.date;card.append(d)}
   if(item.link){
-   const link=document.createElement('p');
-   link.style.marginTop='12px';
-   const a=document.createElement('a');
-   a.href=item.link;
-   a.target='_blank';
-   a.rel='noopener noreferrer';
-   a.textContent='View Details ↗';
-   link.append(a);
-   card.append(link);
+   const p2=document.createElement('p');p2.style.marginTop='12px';
+   const a=document.createElement('a');a.href=item.link;a.target='_blank';a.rel='noopener';a.textContent='View Details ↗';
+   p2.append(a);card.append(p2);
   }
-
+  if(document.getElementById('adminPanel').classList.contains('show')){
+   const actions=document.createElement('div');actions.style.marginTop='12px';
+   const edit=document.createElement('button');edit.className='btn small';edit.textContent='Edit';
+   edit.onclick=()=>editEntry(type,index);
+   const del=document.createElement('button');del.className='btn small';del.textContent='Delete';
+   del.onclick=()=>deleteEntry(type,index);
+   actions.append(edit,del);card.append(actions);
+  }
   el.append(card);
  });
 }
-
 function render(){
- renderList('projectsList',data.projects);
- renderList('labsList',data.labs);
- renderList('certificatesList',data.certificates);
- renderList('achievementsList',data.achievements);
-
+ renderList('projectsList',data.projects,'project');
+ renderList('labsList',data.labs,'lab');
+ renderList('certificatesList',data.certificates,'certificate');
+ renderList('achievementsList',data.achievements,'achievement');
  document.getElementById('projectCount').textContent=data.projects.length;
  document.getElementById('labCount').textContent=data.labs.length;
  document.getElementById('certCount').textContent=data.certificates.length;
  document.getElementById('achievementCount').textContent=data.achievements.length;
+ if(data.profilePhoto)document.getElementById('profilePhoto').src=data.profilePhoto;
 }
-
-const labels={
- project:'Project',
- lab:'Lab / Report',
- certificate:'Certificate',
- achievement:'Achievement'
-};
-
 function loginAdmin(){
  const pin=prompt('Enter Admin PIN:');
  if(pin==='CHANGE-ME-1234'){
-  document.getElementById('adminPanel').classList.add('show');
-  showToast('Admin mode enabled');
- }else if(pin!==null){
-  alert('Incorrect PIN');
- }
+  document.getElementById('adminPanel').classList.add('show');render();showToast('Admin mode enabled');
+ }else if(pin!==null)alert('Incorrect PIN');
 }
-
-function exitAdmin(){
- document.getElementById('adminPanel').classList.remove('show');
-}
-
+function exitAdmin(){document.getElementById('adminPanel').classList.remove('show');render()}
 function openEntry(type){
  document.getElementById('entryForm').reset();
  document.getElementById('entryType').value=type;
+ document.getElementById('editIndex').value='-1';
  document.getElementById('dialogTitle').textContent='Add '+labels[type];
+ selectedImage='';
+ document.getElementById('imagePreview').style.display='none';
  document.getElementById('entryModal').classList.add('show');
  document.body.style.overflow='hidden';
 }
-
 function closeEntry(){
  document.getElementById('entryModal').classList.remove('show');
  document.body.style.overflow='';
 }
-
 document.getElementById('cancelDialog').onclick=closeEntry;
-
 document.getElementById('entryModal').addEventListener('click',e=>{
- if(e.target.id==='entryModal') closeEntry();
+ if(e.target.id==='entryModal')closeEntry();
 });
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEntry()});
 
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape') closeEntry();
+document.getElementById('entryImageFile').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>1500000){alert('Please choose an image smaller than 1.5 MB.');e.target.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  selectedImage=reader.result;
+  const preview=document.getElementById('imagePreview');
+  preview.src=selectedImage;preview.style.display='block';
+  document.getElementById('entryImageUrl').value='';
+ };
+ reader.readAsDataURL(file);
 });
-
+document.getElementById('entryImageUrl').addEventListener('input',e=>{
+ if(e.target.value.trim()){
+  selectedImage=e.target.value.trim();
+  const preview=document.getElementById('imagePreview');
+  preview.src=selectedImage;preview.style.display='block';
+  document.getElementById('entryImageFile').value='';
+ }
+});
+function editEntry(type,index){
+ const item=data[keys[type]][index];
+ openEntry(type);
+ document.getElementById('dialogTitle').textContent='Edit '+labels[type];
+ document.getElementById('editIndex').value=index;
+ document.getElementById('entryTitle').value=item.title||'';
+ document.getElementById('entryDescription').value=item.description||'';
+ document.getElementById('entryDate').value=item.date||'';
+ document.getElementById('entryLink').value=item.link||'';
+ document.getElementById('entryImageUrl').value=item.image||'';
+ selectedImage=item.image||'';
+ if(selectedImage){
+  const preview=document.getElementById('imagePreview');
+  preview.src=selectedImage;preview.style.display='block';
+ }
+}
+function deleteEntry(type,index){
+ if(!confirm('Delete this entry?'))return;
+ data[keys[type]].splice(index,1);
+ if(persist()){render();showToast('Entry deleted')}
+}
 document.getElementById('entryForm').addEventListener('submit',e=>{
  e.preventDefault();
-
  const type=document.getElementById('entryType').value;
+ const index=Number(document.getElementById('editIndex').value);
  const item={
   title:document.getElementById('entryTitle').value.trim(),
   description:document.getElementById('entryDescription').value.trim(),
+  date:document.getElementById('entryDate').value,
   link:document.getElementById('entryLink').value.trim(),
-  date:document.getElementById('entryDate').value
+  image:selectedImage||''
  };
-
- if(!item.title || !item.description)return;
-
- data[type==='project'?'projects':
-      type==='lab'?'labs':
-      type==='certificate'?'certificates':'achievements'].push(item);
-
- closeEntry();
- save();
+ if(index>=0)data[keys[type]][index]=item;
+ else data[keys[type]].push(item);
+ if(persist()){closeEntry();render();showToast('Saved successfully!')}
 });
-
+function changePhoto(){
+ const input=document.createElement('input');
+ input.type='file';input.accept='image/*';
+ input.onchange=()=>{
+  const file=input.files[0];if(!file)return;
+  if(file.size>1500000){alert('Choose an image smaller than 1.5 MB.');return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   data.profilePhoto=reader.result;
+   if(persist()){render();showToast('Profile photo updated')}
+  };
+  reader.readAsDataURL(file);
+ };
+ input.click();
+}
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;
- a.download='vedant-portfolio-backup.json';
- a.click();
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='vedant-portfolio-backup.json';a.click();
  URL.revokeObjectURL(url);
 }
-
 document.getElementById('importFile').addEventListener('change',e=>{
- const file=e.target.files[0];
- if(!file)return;
-
+ const file=e.target.files[0];if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const imported=JSON.parse(reader.result);
    data={...DEFAULT,...imported};
-   save();
-   showToast('Data imported!');
-  }catch(err){
-   alert('Invalid backup file');
-  }
+   if(persist()){render();showToast('Backup imported')}
+  }catch(err){alert('Invalid backup file')}
  };
- reader.readAsText(file);
- e.target.value='';
+ reader.readAsText(file);e.target.value='';
 });
-
 render();
 </script>
-
 </body>
 </html>
