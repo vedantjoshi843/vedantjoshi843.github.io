@@ -16,13 +16,35 @@ section{padding:36px 0;scroll-margin-top:85px}.section-head{display:flex;align-i
 .dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:16px}.stat strong{display:block;font-size:27px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.terminal{margin-top:14px;background:#030805;border:1px solid var(--line);border-radius:12px;padding:16px;color:#a6f8bd;font:13px/1.8 ui-monospace,monospace;overflow:auto}.terminal .dim{color:#668a72}.about{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{padding:20px}.skills{display:flex;gap:8px;flex-wrap:wrap}.skill{border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#c9e8d3;font-size:12px}
 .adminbar{display:none;background:#102519;border:1px solid var(--green);padding:12px;border-radius:10px;margin:18px 0;gap:8px;flex-wrap:wrap;align-items:center}.adminbar.show{display:flex}.admin-note{font-size:12px;color:var(--muted);flex-basis:100%}
 dialog{width:min(560px,92vw);background:#0c1510;color:var(--white);border:1px solid var(--green);border-radius:14px;padding:22px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}dialog h2{margin-top:0}label{display:block;color:#c7e8d2;font-size:13px;margin:12px 0 5px}input,textarea,select{width:100%;background:#050b07;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:11px;font:inherit}textarea{min-height:90px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.hint{font-size:11px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:35px;padding:25px 0;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173522;border:1px solid var(--green);padding:10px 16px;border-radius:9px;display:none;z-index:20}
+/* Motion layer: subtle, professional cybersecurity animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes neonPulse{0%,100%{box-shadow:0 0 10px #39ff8820,0 0 0 #39ff8800}50%{box-shadow:0 0 24px #39ff8840,0 0 45px #39ff8812}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@keyframes scan{0%{transform:translateY(-120%);opacity:0}15%{opacity:.16}85%{opacity:.12}100%{transform:translateY(120%);opacity:0}}
+@keyframes floatIn{0%{opacity:0;transform:translateY(12px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.hero>div:first-child{animation:fadeUp .8s ease both}
+.profile-card{animation:floatIn .9s .12s ease both,neonPulse 5s 1.2s ease-in-out infinite}
+.logo{transition:text-shadow .25s ease}.logo:hover{text-shadow:0 0 14px var(--green)}
+.hero h1 span{animation:neonPulse 3.5s ease-in-out infinite}
+.terminal{position:relative;overflow:hidden}
+.terminal:after{content:"";position:absolute;left:0;right:0;top:0;height:35%;pointer-events:none;background:linear-gradient(transparent,#39ff8810,transparent);animation:scan 5s linear infinite}
+.terminal .dim:last-child:after{content:" ▌";animation:blink 1s steps(2,end) infinite;color:var(--green)}
+.card{animation:floatIn .55s ease both}
+.card:hover{box-shadow:0 10px 28px #39ff8814}
+.stat{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.stat:hover{transform:translateY(-4px);border-color:#39ff8880;box-shadow:0 8px 24px #39ff8815}
+.btn,button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.btn:hover,button:hover{transform:translateY(-2px);box-shadow:0 0 16px #39ff8825}
+section{animation:fadeUp .65s ease both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
 @media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero{padding-top:45px}.profile-card{max-width:360px}.grid{grid-template-columns:1fr 1fr}.dashboard{grid-template-columns:1fr 1fr}.nav{align-items:flex-start}.navlinks{max-width:65%;gap:10px}.section-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}.navlinks{font-size:11px}.hero h1{font-size:42px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#home">Portfolio
+  <a class="logo" href="#home">VJ<span style="color:white">_</span>SECURITY</a>
   <nav class="navlinks"><a href="#about">About</a><a href="#dashboard">Dashboard</a><a href="#projects">Projects</a><a href="#labs">Labs</a><a href="#certificates">Certificates</a><a href="#achievements">Achievements</a></nav>
   <button class="small" id="adminBtn">Admin</button>
 </div></header>
@@ -34,13 +56,13 @@ dialog{width:min(560px,92vw);background:#0c1510;color:var(--white);border:1px so
   <div class="admin-note">Admin additions are saved in this browser only. See the note below about publishing changes for all visitors.</div>
 </div>
 <section class="hero" id="home">
- <div><div class="eyebrow">• Ethical Hacking • Learning by Doing • web application Testing </div>
+ <div><div class="eyebrow">Cybersecurity • Ethical Hacking • Learning by Doing</div>
   <h1>VEDANT<span>@JOSHI</span></h1>
   <h2 style="font-size:clamp(17px,3vw,23px);font-weight:500;color:#c7e8d2">Aspiring Ethical Hacker | Self-Learner</h2>
   <p>I am building practical skills in web security, penetration testing and bug hunting. This portfolio documents my learning journey, authorized lab practice, projects and achievements.</p>
   <div class="hero-actions"><a class="btn primary" href="#projects">Explore Projects</a><a class="btn" href="https://github.com/vedantjoshi843/" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/vedant-joshi-b6495839b" target="_blank" rel="noopener">LinkedIn ↗</a></div>
  </div>
- <aside class="profile-card"><div id="avatarArea"><div class="avatar-placeholder">Vedant@Joshi</div></div><h3>Vedant@Joshi</h3><div class="status">● OPENdata-deleteteING</div><p class="muted">Ethical Hacking & Cybersecurity</p></aside>
+ <aside class="profile-card"><div id="avatarArea"><div class="avatar-placeholder">VJ</div></div><h3>Vedant@Joshi</h3><div class="status">● OPEN TO LEARNING</div><p class="muted">Ethical Hacking & Cybersecurity</p></aside>
 </section>
 <section id="about"><div class="section-head"><div><h2>01 / About Me</h2><p>Who I am and what I am learning.</p></div></div>
  <div class="about"><div class="panel"><h3>My Journey</h3><p class="muted">I am an aspiring ethical hacker focused on learning cybersecurity through hands-on practice. I enjoy understanding how websites and applications work, identifying security weaknesses in authorized environments, and writing clear reports.</p><p class="muted">My goal is to keep improving through consistent practice, responsible disclosure and documented projects.</p><div class="skills"><span class="skill">Web Security</span><span class="skill">HTTP Basics</span><span class="skill">Python (Learning)</span><span class="skill">Penetration Testing</span><span class="skill">Bug Bounty (Learning)</span><span class="skill">Linux (Learning)</span></div></div>
@@ -108,7 +130,7 @@ document.getElementById('addAchievement').onclick=()=>openEntry('achievements');
 document.getElementById('cancelDialog').onclick=()=>document.getElementById('entryDialog').close();
 function readFile(file){return new Promise((resolve,reject)=>{if(!file){resolve('');return;}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
 document.getElementById('entryForm').onsubmit=async e=>{e.preventDefault();const file=document.getElementById('entryImage').files[0];const image=await readFile(file);data[currentType].unshift({title:document.getElementById('entryName').value.trim(),description:document.getElementById('entryDesc').value.trim(),image,report:document.getElementById('entryReport').value.trim(),link:document.getElementById('entryLink').value.trim(),date:document.getElementById('entryDate').value});document.getElementById('entryDialog').close();save()};
-document.addEventListener('click',e=>{const b=e.target.closes Numberumbereturnf(!b)return;if(confirm('Delete this entry?')){data[b.datadatate].splice(Number(b.dataset.index),1);save()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Delete this entry?')){data[b.dataset.delete].splice(Number(b.dataset.index),1);save()}});
 document.getElementById('changePhoto').onclick=()=>document.getElementById('profileFile').click();
 document.getElementById('profileFile').onchange=async e=>{if(e.target.files[0]){data.profileImage=await readFile(e.target.files[0]);save()}};
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vedant-portfolio-backup.json';a.click();URL.revokeObjectURL(a.href)};
